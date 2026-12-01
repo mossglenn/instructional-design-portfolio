@@ -1,0 +1,110 @@
+---
+import ContentSection from '@components/ContentSection.astro';
+import DesignProblemIcon from '@assets/design-problem-flat.svg';
+
+const comparison = [
+    {
+        row: 'Who records it',
+        design: 'Designers',
+        learning: 'Learners, through their actions',
+    },
+    {
+        row: 'When',
+        design: 'Accumulated across the design process',
+        learning: 'A snapshot at the time of learning',
+    },
+    {
+        row: 'What it captures',
+        design: 'Artifacts and the relations between them',
+        learning: 'Actions and performance',
+    },
+];
+---
+
+<ContentSection>
+    <DesignProblemIcon
+        slot="icon"
+        style="--icon-subject-color: var(--color-neutral-100); --icon-field-color: var(--color-secondary-500);"
+    />
+
+    <div slot="title" class="pb-8">The Problem</div>
+    <div slot="content">
+        <p class="mb-4">
+            A university finds that students consistently struggle with one
+            concept on a biology assessment and asks a learning engineer for
+            help. The first questions are predictable. Where in the course are
+            students supposed to develop this skill? Are the activities still
+            aligned with the objectives? Does the assessment still measure what
+            it was designed to measure?
+        </p>
+        <p class="mb-4">
+            Answering them means digging through committee minutes, revised
+            syllabi, answer keys and emails someone remembers but cannot find.
+            The information exists in pieces. What is missing is <span
+                class="font-bold text-secondary-500"
+                >the connections between the pieces</span
+            >.
+        </p>
+        <div class="mx-2 my-4 leading-6.5">
+            <span
+                class="font-bold rounded-md py-1 px-1 text-foreground-light bg-linear-to-r from-secondary-500 to-primary-400 tracking-wide"
+                style=" box-decoration-break: clone"
+            >
+                The instructional design process has no system of record.
+            </span>
+        </div>
+        <p class="mb-4">
+            Design tools capture what was built. They do not capture why a
+            decision was made or how one artifact depends on another.
+            Objectives live in one document and assessments in another, and the
+            reason one objective must come before another lives in a
+            designer&rsquo;s head.
+        </p>
+    </div>
+    <div slot="read-more">
+        <div class="break-inside-avoid">
+            <h4 class="font-bold text-xl text-tertiary-900 mb-2">
+                Design Data and Learning Data
+            </h4>
+            <p class="mb-4">
+                The position paper behind Armature names the missing thing <span
+                    class="font-bold">design data</span
+                >: a structured, queryable, versioned record of the design process.
+                The field already records learning data well, through learning
+                management systems and analytics platforms.
+            </p>
+        </div>
+        <div class="overflow-x-auto my-4 break-inside-avoid">
+            <table class="w-full text-sm text-left border border-neutral-300">
+                <thead class="bg-neutral-200 text-neutral-900">
+                    <tr>
+                        <td class="px-3 py-2"></td>
+                        <th scope="col" class="px-3 py-2">Design data</th>
+                        <th scope="col" class="px-3 py-2">Learning data</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {
+                        comparison.map((item) => (
+                            <tr class="border-t border-neutral-300 align-top">
+                                <th scope="row" class="px-3 py-2 font-bold">
+                                    {item.row}
+                                </th>
+                                <td class="px-3 py-2">{item.design}</td>
+                                <td class="px-3 py-2">{item.learning}</td>
+                            </tr>
+                        ))
+                    }
+                </tbody>
+            </table>
+        </div>
+        <p class="mb-4">
+            Without design data, learning engineering can study which learning
+            experiences work. It cannot study <span
+                class="font-bold text-secondary-500"
+                >which design practices produce experiences that work</span
+            >, because the design process is not recorded in a form that can be
+            compared across projects.
+        </p>
+    </div>
+</ContentSection>

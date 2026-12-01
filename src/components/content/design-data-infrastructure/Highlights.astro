@@ -1,0 +1,69 @@
+---
+import Highlight from '@components/Highlight.astro';
+import BridgeIcon from '@assets/bridge.svg';
+import LoopIcon from '@assets/retake-icon-swoosh.svg';
+import DataIcon from '@assets/binary-data-icon.svg';
+
+const iconStyle =
+    '--icon-field-color: var(--color-primary-800); --icon-subject-color: var(--color-accent-300); --icon-accent-color: var(--color-accent-300);';
+---
+
+<div class="block pt-12 pb-14 lg:pb-18 px-4 shadow-md bg-card">
+    <h3
+        class="tracking-narrow text-center mb-12 lg:text-4xl lg:mb-16 text-4xl tracking-tight font-extrabold text-neutral-900"
+    >
+        Project Highlights
+    </h3>
+
+    <div
+        class="grid grid-flow-row auto-rows-fr sm:grid-cols-1 lg:grid-cols-3 gap-x-6 xl:gap-x-10 gap-y-12 items-stretch justify-items-stretch max-w-screen-xl mx-auto"
+    >
+        <Highlight>
+            <div slot="icon">
+                <BridgeIcon
+                    class="w-12 h-12 mx-auto -mt-8 mb-2"
+                    style={iconStyle}
+                />
+            </div>
+            <span slot="highlight-title" class="text-primary-700"
+                >Relationships as Records</span
+            >
+            <span slot="highlight-description"
+                >A prerequisite is not a line between two objectives. It is a
+                record with its own type and rationale, so &ldquo;why is this
+                here?&rdquo; has a recorded answer.
+            </span>
+        </Highlight>
+        <Highlight>
+            <div slot="icon">
+                <LoopIcon
+                    class="w-12 h-12 mx-auto -mt-8 mb-2"
+                    style={iconStyle}
+                />
+            </div>
+            <span slot="highlight-title" class="text-primary-700"
+                >A Full History of the Design</span
+            >
+            <span slot="highlight-description"
+                >Every change names who made it and why. Any question can be
+                asked of the design as it stands now or as it stood at an
+                earlier point.
+            </span>
+        </Highlight>
+        <Highlight>
+            <div slot="icon">
+                <DataIcon
+                    class="w-12 h-12 mx-auto -mt-8 mb-2"
+                    style={iconStyle}
+                />
+            </div>
+            <span slot="highlight-title" class="text-primary-700"
+                >Coverage That Is Never Stale</span
+            >
+            <span slot="highlight-description"
+                >Which objectives lack assessment items is not a field anyone
+                maintains. It is computed from the design each time it is read.
+            </span>
+        </Highlight>
+    </div>
+</div>

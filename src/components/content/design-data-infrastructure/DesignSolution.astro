@@ -1,0 +1,133 @@
+---
+import { Image } from 'astro:assets';
+import DesignGraphTrace from '@assets/portfolio/armature/design-graph-trace.png';
+import ContentSection from '@/components/ContentSection.astro';
+import DesignSolutionIcon from '@assets/design-solution-flat.svg';
+---
+
+<ContentSection class="bg-neutral-50">
+    <DesignSolutionIcon
+        slot="icon"
+        style="--icon-subject-color: var(--color-neutral-100); --icon-field-color: var(--color-tertiary-500);"
+    />
+    <div slot="title" class="pb-8">What Armature Does</div>
+    <div slot="content">
+        <p class="mb-4">
+            The name comes from sculpture: an armature is the internal frame
+            that keeps a complex piece from deforming as it grows. Armature is
+            <span class="font-bold text-secondary-500"
+                >infrastructure, not an authoring tool</span
+            >. It does not replace the tools designers already use. It gives
+            those tools one shared place to record the design and ask questions
+            of it.
+        </p>
+
+        <div class="break-inside-avoid">
+            <h4 class="font-bold text-xl text-tertiary-900 mb-2">
+                A Shared Vocabulary for Design
+            </h4>
+            <p class="mb-4">
+                The open schema defines 35 kinds of record and 20 controlled
+                vocabularies, such as Bloom&rsquo;s levels. It models the design
+                process from problem to outcome:
+            </p>
+        </div>
+        <ul class="list-disc list-inside mb-4">
+            <li>
+                <span class="font-bold">Learning needs</span> grounded in evidence,
+                with the designer&rsquo;s confidence in each piece of evidence
+            </li>
+            <li>
+                <span class="font-bold">Learning objectives</span> connected by
+                prerequisites that carry a type and a rationale
+            </li>
+            <li>
+                <span class="font-bold">Assessment items</span> in a reusable bank,
+                each with a review status
+            </li>
+            <li>
+                <span class="font-bold">Activities, lessons and modules</span> in
+                a defined order
+            </li>
+            <li>
+                <span class="font-bold">Design notes and findings</span>: why a
+                decision was made, and what became of a concern
+            </li>
+        </ul>
+
+        <div class="break-inside-avoid">
+            <h4 class="font-bold text-xl text-tertiary-900 mb-2">
+                Questions a Tool Can Ask
+            </h4>
+            <p class="mb-4">
+                Tools reach the design through one API, which enforces the rules,
+                records the author and reason for every change, and answers
+                questions about the design as a whole:
+            </p>
+        </div>
+        <ul class="list-disc list-inside mb-4">
+            <li>
+                <span class="font-bold">Coverage:</span> which objectives a module
+                declares but does not adequately assess
+            </li>
+            <li>
+                <span class="font-bold">Alignment:</span> which items sit below
+                the cognitive level of the objective they assess
+            </li>
+            <li>
+                <span class="font-bold">Trace:</span> the path from an assessment
+                result back to the learning need and evidence behind it
+            </li>
+            <li>
+                <span class="font-bold">Impact:</span> everything that depends on
+                an artifact before it changes
+            </li>
+        </ul>
+
+        <div class="break-inside-avoid">
+            <h4 class="font-bold text-xl text-tertiary-900 mb-2">
+                The Design Graph
+            </h4>
+            <p class="mb-4">
+                The viewer draws every record in columns that follow the design
+                process, from evidence to metrics, with every relationship as a
+                labeled line. A built-in walkthrough follows one disappointing
+                result back, step by step, to the evidence the objective was
+                written from.
+            </p>
+        </div>
+        <Image
+            src={DesignGraphTrace}
+            class="my-8 border-2 border-neutral-300 break-inside-avoid"
+            alt="The Design Graph tracing one item-difficulty metric back through its dataset, assessment, item and objective, with unrelated records dimmed"
+        />
+
+        <div class="break-inside-avoid">
+            <h4 class="font-bold text-xl text-tertiary-900 mb-2">
+                Version Control for Design
+            </h4>
+            <p class="mb-4">
+                Designers work on a branch, a private copy of the design, and merge
+                it back when it is ready. A desktop app keeps a working copy on the
+                designer&rsquo;s own computer. A tool such as a design linter can
+                check a change before it reaches the shared design, and the merge
+                records its verdict.
+            </p>
+        </div>
+
+        <div class="break-inside-avoid">
+            <h4 class="font-bold text-xl text-secondary-500 mb-2">My Role</h4>
+            <p class="mb-4">
+                <span class="font-bold text-secondary-500"
+                    >I wrote the position paper and designed the schema.</span
+                > I decided what counts as a design record, which relationships carry
+                a rationale, how coverage is computed, and what the system refuses to
+                store. Each significant decision is written up with the alternatives
+                that were rejected, in more than fifty architecture decision records.
+                The software was built with AI coding assistants, working from those
+                records and a phased development plan.
+            </p>
+        </div>
+    </div>
+    <div slot="read-more"></div>
+</ContentSection>

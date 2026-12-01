@@ -1,0 +1,82 @@
+---
+import BookIcon from '@assets/folder-academic-flat.svg';
+import ExternalLinkIcon from '@assets/external-link-icon.svg';
+
+const links = [
+    {
+        label: 'Read the position paper',
+        href: '/armature/index.pdf',
+        description: 'The argument for design data, as a PDF.',
+    },
+    {
+        label: 'Browse the code and documentation',
+        href: 'https://github.com/mossglenn/armature',
+        description:
+            'The schema, the API, the decision records and a full explainer, on GitHub.',
+    },
+    {
+        label: 'Download Armature Desktop',
+        href: 'https://github.com/mossglenn/armature/releases',
+        description: 'The desktop app’s releases, on GitHub.',
+    },
+];
+---
+
+<section
+    class="project-results py-12 lg:pb-18 px-4 shadow-sm bg-neutral-cool-200"
+>
+    <div class="max-w-screen-xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-16">
+            <div>
+                <div class="flex items-center gap-3 mb-6">
+                    <BookIcon
+                        class="w-12 h-12"
+                        style="--icon-subject-color: var(--color-accent-300); --icon-field-color: var(--color-primary-800);"
+                    />
+                    <h2
+                        class="text-4xl tracking-tight font-extrabold text-primary-800"
+                    >
+                        Read and Download
+                    </h2>
+                </div>
+                <p class="mb-4">
+                    Armature is open source and under active development. The
+                    schema, the API, the Design Graph and the desktop app are
+                    built. There is no public hosted instance to try, so the
+                    quickest way to see a tool working on these ideas is the
+                    <a
+                        href="/structured-assessment-review#results"
+                        class="underline text-secondary-800">CoQui demo</a
+                    >.
+                </p>
+            </div>
+            <div>
+                <h4 class="font-bold text-xl text-secondary-500 mb-4">
+                    Where to Go Next
+                </h4>
+                <ul class="space-y-4">
+                    {
+                        links.map((link) => (
+                            <li>
+                                <a
+                                    href={link.href}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="group block rounded-md bg-primary-500 px-4 py-3 text-neutral-100 shadow-sm transition hover:brightness-110 hover:shadow-md"
+                                >
+                                    <span class="text-lg font-bold">
+                                        {link.label}
+                                        <ExternalLinkIcon class="w-4 h-4 ml-1 inline" />
+                                    </span>
+                                    <span class="block text-sm text-neutral-200">
+                                        {link.description}
+                                    </span>
+                                </a>
+                            </li>
+                        ))
+                    }
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>

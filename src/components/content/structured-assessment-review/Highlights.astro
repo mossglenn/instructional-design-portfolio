@@ -1,0 +1,70 @@
+---
+import Highlight from '@components/Highlight.astro';
+import QuestionIcon from '@assets/question-mark.svg';
+import ScaleIcon from '@assets/scale-icon.svg';
+import BookmarkIcon from '@assets/bookmark-icon-flat.svg';
+
+const iconStyle =
+    '--icon-field-color: var(--color-primary-800); --icon-subject-color: var(--color-accent-300); --icon-accent-color: var(--color-accent-300);';
+---
+
+<div class="block pt-12 pb-14 lg:pb-18 px-4 shadow-md bg-card">
+    <h3
+        class="tracking-narrow text-center mb-12 lg:text-4xl lg:mb-16 text-4xl tracking-tight font-extrabold text-neutral-900"
+    >
+        Project Highlights
+    </h3>
+
+    <div
+        class="grid grid-flow-row auto-rows-fr sm:grid-cols-1 lg:grid-cols-3 gap-x-6 xl:gap-x-10 gap-y-12 items-stretch justify-items-stretch max-w-screen-xl mx-auto"
+    >
+        <Highlight>
+            <div slot="icon">
+                <ScaleIcon
+                    class="w-12 h-12 mx-auto -mt-8 mb-2"
+                    style={iconStyle}
+                />
+            </div>
+            <span slot="highlight-title" class="text-primary-700"
+                >Claims, Not Comments</span
+            >
+            <span slot="highlight-description"
+                >Each part of a quiz item carries one stated claim, such as
+                &ldquo;wrong, not merely weaker than the key.&rdquo; The
+                reviewer affirms it or declines with a reason.
+            </span>
+        </Highlight>
+        <Highlight>
+            <div slot="icon">
+                <QuestionIcon
+                    class="w-12 h-12 mx-auto -mt-8 mb-2"
+                    style={iconStyle}
+                />
+            </div>
+            <span slot="highlight-title" class="text-primary-700"
+                >Blind-First Review</span
+            >
+            <span slot="highlight-description"
+                >The expert answers the question as a learner would before
+                seeing the answer key. A mismatch between their answer and the
+                key is often the first sign that something is wrong.
+            </span>
+        </Highlight>
+        <Highlight>
+            <div slot="icon">
+                <BookmarkIcon
+                    class="w-12 h-12 mx-auto -mt-8 mb-2"
+                    style={iconStyle}
+                />
+            </div>
+            <span slot="highlight-title" class="text-primary-700"
+                >Every Decision Kept</span
+            >
+            <span slot="highlight-description"
+                >Each verdict is recorded with the reviewer&rsquo;s name. An
+                edit resets only the verdicts that rest on the edited text, so
+                a second review pass covers what changed and nothing else.
+            </span>
+        </Highlight>
+    </div>
+</div>

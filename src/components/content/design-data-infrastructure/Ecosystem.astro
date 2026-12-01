@@ -1,0 +1,84 @@
+---
+import ContentSection from '@components/ContentSection.astro';
+import PuzzleIcon from '@assets/folder-puzzle-icon-flat.svg';
+
+const tools = [
+    {
+        name: 'The viewer',
+        what: 'Read-only pages for the Design Graph and a module’s coverage.',
+    },
+    {
+        name: 'Quiver',
+        what: 'An item manager that works on the designer’s own computer and merges its changes back.',
+    },
+    {
+        name: 'Lint',
+        what: 'A design linter whose verdict a merge can require, such as an item below its objective’s cognitive level.',
+    },
+    {
+        name: 'The MCP server',
+        what: 'Lets an AI assistant ask the design questions and propose changes.',
+    },
+    {
+        name: 'Armature Desktop',
+        what: 'The app that keeps a working copy of a design on one computer.',
+    },
+];
+---
+
+<ContentSection>
+    <PuzzleIcon
+        slot="icon"
+        style="--icon-subject-color: var(--color-neutral-100); --icon-field-color: var(--color-primary-600);"
+    />
+
+    <div slot="title" class="pb-8">Tools Built on It</div>
+    <div slot="content">
+        <p class="mb-4">
+            Infrastructure is tested by what is built on it. Each tool below is
+            a separate program that talks to Armature only through its API.
+        </p>
+        <div class="break-inside-avoid">
+            <h4 class="font-bold text-xl text-tertiary-900 mb-2">
+                CoQui, the First Client
+            </h4>
+            <p class="mb-4">
+                <a href="/structured-assessment-review" class="underline text-link"
+                    >CoQui</a
+                > is a review workspace for assessment items, where subject experts
+                affirm or decline one stated claim about each part of a quiz question.
+                Building it set much of what Armature&rsquo;s API had to offer: reading
+                any record at any point in its history, branches, and a record type
+                for a reviewer&rsquo;s attestation.
+            </p>
+        </div>
+        <p class="mb-4">
+            <a
+                href="/structured-assessment-review"
+                class="font-bold text-secondary-500 underline"
+                >Read the CoQui case study</a
+            >
+        </p>
+    </div>
+    <div slot="read-more">
+        <h4 class="font-bold text-xl text-tertiary-900 mb-2">
+            Other Tools Built So Far
+        </h4>
+        <dl class="mb-4">
+            {
+                tools.map((tool) => (
+                    <div class="mb-3 break-inside-avoid">
+                        <dt class="font-bold">{tool.name}</dt>
+                        <dd>{tool.what}</dd>
+                    </div>
+                ))
+            }
+        </dl>
+        <p class="mb-4">
+            Planned next are bridges to tools the field already uses, among
+            them Articulate Storyline and learning analytics platforms, so that
+            results can be joined to the version of the design that learners
+            actually met.
+        </p>
+    </div>
+</ContentSection>

@@ -1,0 +1,68 @@
+---
+import ContentSection from '@components/ContentSection.astro';
+import DesignProblemIcon from '@assets/design-problem-flat.svg';
+---
+
+<ContentSection>
+    <DesignProblemIcon
+        slot="icon"
+        style="--icon-subject-color: var(--color-neutral-100); --icon-field-color: var(--color-secondary-500);"
+    />
+
+    <div slot="title" class="pb-8">Design Challenge</div>
+    <div slot="content">
+        <p class="mb-4">
+            When a quiz is sent to a subject expert for review, the expert is
+            usually asked one vague question, &ldquo;does this look OK?&rdquo;,
+            and gives one vague answer. The problems that matter most, like <span
+                class="font-bold text-secondary-500"
+                >a wrong answer marked as correct</span
+            >, are the easiest to miss when the answer key is already on the
+            page.
+        </p>
+        <div class="mx-2 my-4 leading-6.5">
+            <span
+                class="font-bold rounded-md py-1 px-1 text-foreground-light bg-linear-to-r from-secondary-500 to-primary-400 tracking-wide"
+                style=" box-decoration-break: clone"
+            >
+                Reviewing one four-option question is not one judgment. It is
+                about two dozen, and they do not all belong to the same person.
+            </span>
+        </div>
+        <p class="mb-4">
+            Whether the marked answer is correct is a question for someone who
+            knows the subject. Whether the wording gives the answer away is a
+            question for someone who knows how to write test questions. A
+            review that asks a clinician to spot a cueing flaw, or a designer
+            to verify a clinical fact, gets an answer it should not trust.
+        </p>
+    </div>
+    <div slot="read-more">
+        <p class="mb-4 break-inside-avoid-column">
+            <span class="font-bold text-secondary-500"
+                >The review also leaves no usable record.</span
+            > What the expert catches arrives as scattered comments, and:
+        </p>
+        <ul class="list-disc list-inside my-3">
+            <li>
+                <span class="font-bold">The author</span> cannot tell which concerns
+                are still open
+            </li>
+            <li>
+                <span class="font-bold">The reviewer</span> cannot tell what changed
+                since their last pass, so every pass starts over
+            </li>
+            <li>
+                <span class="font-bold">Whoever inherits the course</span> gets
+                the questions without the reasoning behind them
+            </li>
+        </ul>
+        <p class="mb-4">
+            The design problem was to give the review a shape that <span
+                class="font-bold text-secondary-500"
+                >asks each reviewer only for the judgments that are theirs to
+                make</span
+            >, and to keep what they decide.
+        </p>
+    </div>
+</ContentSection>

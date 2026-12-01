@@ -1,0 +1,58 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '@components/Header.astro';
+import PageSectionNav from '@components/PageSectionNav.astro';
+import Hero from '@content/design-data-infrastructure/Hero.astro';
+import Highlights from '@content/design-data-infrastructure/Highlights.astro';
+import DesignChallenge from '@content/design-data-infrastructure/DesignChallenge.astro';
+import DesignSolution from '@content/design-data-infrastructure/DesignSolution.astro';
+import Ecosystem from '@content/design-data-infrastructure/Ecosystem.astro';
+import Results from '@content/design-data-infrastructure/Results.astro';
+import Footer from '@components/Footer.astro';
+---
+
+<Layout title="Amos Glenn - Armature: Design Data Infrastructure">
+    <Header />
+    <Hero />
+    <PageSectionNav
+        sections={[
+            {
+                id: 'highlights',
+                label: { short: 'Highlights', full: 'Project Highlights' },
+            },
+            {
+                id: 'challenge',
+                label: { short: 'Challenge', full: 'The Problem' },
+            },
+            {
+                id: 'solution',
+                label: { short: 'Solution', full: 'What Armature Does' },
+            },
+            {
+                id: 'ecosystem',
+                label: { short: 'Tools', full: 'Tools Built on It' },
+            },
+            {
+                id: 'results',
+                label: { short: 'Read', full: 'Read and Download' },
+            },
+        ]}
+    />
+    <section id="highlights" class="nav-section scroll-mt-24">
+        <Highlights />
+    </section>
+    <section id="challenge" class="nav-section scroll-mt-24">
+        <DesignChallenge />
+    </section>
+    <section id="solution" class="nav-section scroll-mt-24">
+        <DesignSolution />
+    </section>
+    <section id="ecosystem" class="nav-section scroll-mt-24">
+        <Ecosystem />
+    </section>
+    <section id="results" class="nav-section scroll-mt-24">
+        <Results />
+    </section>
+
+    <Footer />
+</Layout>

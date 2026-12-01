@@ -1,0 +1,179 @@
+---
+import { Image } from 'astro:assets';
+import BlindFirst from '@assets/portfolio/coqui/blind-first.png';
+import CraftReview from '@assets/portfolio/coqui/craft-review.png';
+import Revise from '@assets/portfolio/coqui/revise.png';
+import ContentSection from '@/components/ContentSection.astro';
+import DesignSolutionIcon from '@assets/design-solution-flat.svg';
+
+const claims = [
+    {
+        part: 'Stem',
+        content: 'Well-posed in the domain',
+        craft: 'Comprehensible; reading level fits the learner',
+    },
+    { part: 'Key', content: 'Incontrovertibly correct', craft: '—' },
+    {
+        part: 'Each distractor',
+        content: 'Wrong, not merely weaker than the key',
+        craft: 'Serves its declared design purpose',
+    },
+    {
+        part: 'Each option’s feedback',
+        content: 'Appropriate and addresses any misconceptions',
+        craft: 'Specific to the option',
+    },
+    {
+        part: 'The item as a whole',
+        content: 'Unambiguous (filled by the blind answer, never asked)',
+        craft: 'Measures at the declared cognitive level; nothing in the construction cues the answer',
+    },
+];
+---
+
+<ContentSection class="bg-neutral-50">
+    <DesignSolutionIcon
+        slot="icon"
+        style="--icon-subject-color: var(--color-neutral-100); --icon-field-color: var(--color-tertiary-500);"
+    />
+    <div slot="title" class="pb-8">Instructional Design Solutions</div>
+    <div slot="content">
+        <p class="mb-4">
+            CoQui is a tool for collaborative quiz development. Review is the
+            first part built, because it is where the collaboration between
+            authors and experts most often goes wrong. The governing principle
+            is that <span class="font-bold text-secondary-500"
+                >the same part of an item carries a different claim depending
+                on who is looking</span
+            >.
+        </p>
+
+        <div class="break-inside-avoid">
+            <h4 class="font-bold text-xl text-tertiary-900 mb-2">
+                One Claim per Part, per Role
+            </h4>
+            <p class="mb-4">
+                Each quiz question is broken into its parts: the stem, the correct
+                answer (the key), each wrong answer (a distractor) and the feedback
+                a learner sees. Each part carries one stated claim for the content
+                reviewer and one for the craft reviewer. For a four-option item
+                that is twenty-four claims, twelve for each role.
+            </p>
+        </div>
+        <div class="overflow-x-auto my-6 break-inside-avoid">
+            <table class="w-full text-sm text-left border border-neutral-300">
+                <thead class="bg-neutral-200 text-neutral-900">
+                    <tr>
+                        <th scope="col" class="px-3 py-2">Part</th>
+                        <th scope="col" class="px-3 py-2">Content review</th>
+                        <th scope="col" class="px-3 py-2">Craft review</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {
+                        claims.map((row) => (
+                            <tr class="border-t border-neutral-300 align-top">
+                                <th
+                                    scope="row"
+                                    class="px-3 py-2 font-bold whitespace-nowrap"
+                                >
+                                    {row.part}
+                                </th>
+                                <td class="px-3 py-2">{row.content}</td>
+                                <td class="px-3 py-2">{row.craft}</td>
+                            </tr>
+                        ))
+                    }
+                </tbody>
+            </table>
+        </div>
+        <Image
+            src={CraftReview}
+            class="my-8 border-2 border-neutral-300 break-inside-avoid"
+            alt="The craft review workspace: the stem beside its claim, with True and Can’t affirm buttons, and a ledger of twelve claims in the sidebar"
+        />
+
+        <div class="break-inside-avoid">
+            <h4 class="font-bold text-xl text-tertiary-900 mb-2">
+                Answer First, Then See the Key
+            </h4>
+            <p class="mb-4">
+                Before the content reviewer sees the marked answer or its
+                rationale, they answer the question as a learner would and say how
+                sure they are. The answer is locked in, and only then is the key
+                shown. If the two disagree, the reviewer says why. The item&rsquo;s
+                &ldquo;unambiguous&rdquo; claim is never asked directly: the blind
+                answer fills it.
+            </p>
+        </div>
+        <Image
+            src={BlindFirst}
+            class="my-8 border-2 border-neutral-300 break-inside-avoid"
+            alt="The blind-first step: a quiz question with four options, a confidence question, and a Lock in my answer button"
+        />
+
+        <div class="break-inside-avoid">
+            <h4 class="font-bold text-xl text-tertiary-900 mb-2">
+                Edits Reset Only What They Touch
+            </h4>
+            <p class="mb-4">
+                Each verdict is tied to the text it was made against. Editing
+                distractor C makes the verdicts on C stale, and the confirmations
+                of A and B still stand. An edit that is undone asks nothing more of
+                the reviewer. This is what makes a revise-and-re-review pass cheap:
+                a late edit needs targeted re-review, not a fresh one.
+            </p>
+        </div>
+        <Image
+            src={Revise}
+            class="my-8 border-2 border-neutral-300 break-inside-avoid"
+            alt="The revise workspace: a facilitator edits the stem while a ledger shows the content and craft verdicts on each part"
+        />
+
+        <div class="break-inside-avoid">
+            <h4 class="font-bold text-xl text-tertiary-900 mb-2">
+                Import, Review, Revise, End
+            </h4>
+            <p class="mb-4">
+                The demo runs one loop under three roles. A content reviewer and a
+                craft reviewer each settle their own claims and may attach a note
+                or a suggested rewrite to any part. A facilitator sees both sets of
+                verdicts side by side, revises the item, and ends the round.
+                Reviewers then see what changed since they answered.
+            </p>
+        </div>
+
+        <div class="break-inside-avoid">
+            <h4 class="font-bold text-xl text-tertiary-900 mb-2">
+                Built on Armature
+            </h4>
+            <p class="mb-4">
+                CoQui is the first tool built against
+                <a href="/design-data-infrastructure" class="underline text-link"
+                    >Armature</a
+                >, an open framework for keeping the reasoning behind course
+                design. CoQui keeps its own store, and one rule decides what is
+                sent on to Armature: <span class="font-bold text-secondary-500"
+                    >review discourse stays in CoQui, review outcomes cross</span
+                >. A twelve-item assignment might produce eighty verdicts and
+                fifteen threads, and send on three design notes and one finding.
+            </p>
+        </div>
+
+        <div class="break-inside-avoid">
+            <h4 class="font-bold text-xl text-secondary-500 mb-2">My Role</h4>
+            <p class="mb-4">
+                <span class="font-bold text-secondary-500"
+                    >I designed the review model and directed the build as product
+                    owner.</span
+                > I defined the parts of an item, wrote the claim for each part and
+                role, set the rules for when an edit makes a verdict stale, and designed
+                the workspace through wireframes and prototypes. I wrote the study protocol
+                the tool has to be able to run and drew the boundary between CoQui&rsquo;s
+                data and Armature&rsquo;s. The application was built with AI coding
+                assistants, working from my specifications and recorded decisions.
+            </p>
+        </div>
+    </div>
+    <div slot="read-more"></div>
+</ContentSection>

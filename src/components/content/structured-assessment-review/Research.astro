@@ -1,0 +1,87 @@
+---
+import ContentSection from '@components/ContentSection.astro';
+import ScientistIcon from '@assets/scientist-icon-color-frames.svg';
+
+const corpus = [
+    { kind: 'Wrong key', n: 3 },
+    { kind: 'Two defensible answers', n: 3 },
+    { kind: 'Ambiguous or underspecified stem', n: 3 },
+    { kind: 'Defects unrelated to the answer', n: 3 },
+    { kind: 'Verified clean', n: 6 },
+];
+---
+
+<ContentSection>
+    <ScientistIcon
+        slot="icon"
+        style="--icon-subject-color: var(--color-neutral-100); --icon-field-color: var(--color-primary-600);"
+    />
+
+    <div slot="title" class="pb-8">The Study It Was Built to Run</div>
+    <div slot="content">
+        <p class="mb-4">
+            <span class="italic"
+                >This study has been designed and has not yet been run. There
+                are no results to report.</span
+            >
+        </p>
+        <p class="mb-4">
+            Hiding the answer key costs the reviewer time on every item. The
+            study asks whether that cost buys anything. Its hypothesis is that
+            <span class="font-bold text-secondary-500"
+                >requiring experts to form their own answer before seeing the
+                author&rsquo;s marking increases correct detection of
+                wrong-key, ambiguity and multiple-defensible-answer defects</span
+            >, compared with an otherwise identical review that shows
+            everything at once.
+        </p>
+        <p class="mb-4">
+            Each participant reviews eighteen four-option items: nine
+            blind-first and nine with everything shown, from two matched sets,
+            with condition, set and order balanced across participants. After
+            the reveal, the two conditions are identical in wording, option
+            order, claims and navigation, so the only difference is the
+            independent answer.
+        </p>
+    </div>
+    <div slot="read-more">
+        <div class="break-inside-avoid">
+        <h4 class="font-bold text-xl text-tertiary-900 mb-2">
+            The Eighteen Items
+        </h4>
+        <div class="overflow-x-auto my-4">
+            <table class="w-full text-sm text-left border border-neutral-300">
+                <thead class="bg-neutral-200 text-neutral-900">
+                    <tr>
+                        <th scope="col" class="px-3 py-2">Kind of item</th>
+                        <th scope="col" class="px-3 py-2 text-right">Items</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {
+                        corpus.map((row) => (
+                            <tr class="border-t border-neutral-300">
+                                <th scope="row" class="px-3 py-2 font-normal">
+                                    {row.kind}
+                                </th>
+                                <td class="px-3 py-2 text-right">{row.n}</td>
+                            </tr>
+                        ))
+                    }
+                </tbody>
+            </table>
+        </div>
+        </div>
+        <p class="mb-4">
+            Each defective item has a sealed record of its defect and a fixed
+            rule for what counts as detecting it, written before any
+            participant sees the item. The six clean items measure the cost of
+            the blind step on questions that have nothing wrong with them.
+        </p>
+        <p class="mb-4">
+            The study runs on its own deployment of the same application, where
+            participants join by invite link, give consent, and are identified
+            by a pseudonymous code.
+        </p>
+    </div>
+</ContentSection>
